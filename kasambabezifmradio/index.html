@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasambabezi FM - Premier Radio Station</title>
+    <meta name="description" content="Listen to Kasambabezi FM, Kariba's leading radio station. Live shows, music, news, and entertainment.">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-purple-900 to-indigo-900 shadow-lg">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center overflow-hidden">
+                        <img src="images/logo.jpeg" alt="Kasambabezi FM Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">Kasambabezi FM</h1>
+                        <p class="text-sm text-purple-200">The Voice of the Community</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="hover:text-purple-300 transition">Home</a>
+                    <a href="#about" class="hover:text-purple-300 transition">About</a>
+                    <a href="#live" class="hover:text-purple-300 transition">Listen Live</a>
+                    <a href="#programs" class="hover:text-purple-300 transition">Programs</a>
+                    <a href="#djs" class="hover:text-purple-300 transition">Presenters</a>
+                    <a href="#management" class="hover:text-purple-300 transition">Management</a>
+                    <a href="#news" class="hover:text-purple-300 transition">News</a>
+                    <a href="#podcasts" class="hover:text-purple-300 transition">Podcasts</a>
+                    <a href="#events" class="hover:text-purple-300 transition">Events</a>
+                    <a href="#advertise" class="hover:text-purple-300 transition">Advertise</a>
+                    <a href="#gallery" class="hover:text-purple-300 transition">Gallery</a>
+                    <a href="#contact" class="hover:text-purple-300 transition">Contact</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-purple-800 rounded-lg p-4 absolute right-4 top-16 w-48">
+        <a href="#home" class="block py-2 hover:text-purple-300 transition">Home</a>
+        <a href="#about" class="block py-2 hover:text-purple-300 transition">About</a>
+        <a href="#live" class="block py-2 hover:text-purple-300 transition">Listen Live</a>
+        <a href="#programs" class="block py-2 hover:text-purple-300 transition">Programs</a>
+        <a href="#djs" class="block py-2 hover:text-purple-300 transition">Presenters</a>
+        <a href="#management" class="block py-2 hover:text-purple-300 transition">Management</a>
+        <a href="#news" class="block py-2 hover:text-purple-300 transition">News</a>
+        <a href="#podcasts" class="block py-2 hover:text-purple-300 transition">Podcasts</a>
+        <a href="#events" class="block py-2 hover:text-purple-300 transition">Events</a>
+        <a href="#advertise" class="block py-2 hover:text-purple-300 transition">Advertise</a>
+        <a href="#gallery" class="block py-2 hover:text-purple-300 transition">Gallery</a>
+        <a href="#contact" class="block py-2 hover:text-purple-300 transition">Contact</a>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Live Player Section -->
+        <section id="home" class="bg-gradient-to-b from-indigo-900 to-purple-900 py-12">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-bold mb-4">Listen Live</h2>
+                    <div class="bg-red-600 text-white px-4 py-2 rounded-full inline-flex items-center space-x-2 animate-pulse">
+                        <div class="w-3 h-3 bg-white rounded-full"></div>
+                        <span class="font-semibold">LIVE ON AIR</span>
+                    </div>
+                </div>
+
+                <!-- Audio Player -->
+                <div class="max-w-2xl mx-auto bg-gray-800 rounded-lg p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-xl font-semibold" id="showTitle">Big Breakfast Bite</h3>
+                            <p class="text-gray-400" id="djName">DJ Zhambe</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-400">Now Playing</p>
+                            <p class="font-semibold" id="nowPlaying">Loading...</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-700 rounded-lg p-4 mb-4">
+                        <audio id="radioPlayer" controls class="w-full">
+                            <!-- Replace YOUR_STREAM_URL_HERE with your actual streaming URL -->
+                            <source src="YOUR_STREAM_URL_HERE" type="audio/mpeg">
+                            <!-- Alternative formats -->
+                            <source src="YOUR_STREAM_URL_HERE" type="audio/aac">
+                            <source src="YOUR_STREAM_URL_HERE" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+
+                    <div class="flex justify-center space-x-4">
+                        <button id="playBtn" class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-full flex items-center space-x-2 transition">
+                            <i class="fas fa-play"></i>
+                            <span>Play</span>
+                        </button>
+                        <button id="volumeBtn" class="bg-gray-600 hover:bg-gray-700 px-4 py-3 rounded-full transition">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <button id="shareBtn" class="bg-gray-600 hover:bg-gray-700 px-4 py-3 rounded-full transition">
+                            <i class="fas fa-share"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-16 bg-gray-800">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-12">About Kasambabezi FM</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-12 mb-12">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-6 text-purple-400">Our Story</h3>
+                            <p class="text-gray-300 mb-4">
+                                Kasambabezi FM has been the voice of the community since our establishment. We pride ourselves on being a community-focused radio station that serves the people and surrounding areas with quality programming, entertainment, and information.
+                            </p>
+                            <p class="text-gray-300">
+                                Located in the heart of Kariba at Stand No. 483 Section Mahombekombe, we have become an integral part of daily life for thousands of listeners who tune in to FM 99.3 MHz for their daily dose of music, news, and entertainment.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-6 text-purple-400">Mission & Vision</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="text-xl font-semibold mb-2 text-purple-300">Our Mission</h4>
+                                    <p class="text-gray-300">
+                                        To encourage a communication center of open airwaves for all voices, inform, entertain, develop and inspire an engages community of kariba and oits environs through quality programmings.
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-semibold mb-2 text-purple-300">Our Vision</h4>
+                                    <p class="text-gray-300">
+                                        To be the leading radio station, known for our commitment to community service, professional broadcasting, and innovative programming that connects and uplifts our listeners.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-700 rounded-lg p-8">
+                        <h3 class="text-2xl font-semibold mb-6 text-center text-purple-400">What We Stand For</h3>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-users text-white text-2xl"></i>
+                                </div>
+                                <h4 class="text-lg font-semibold mb-2">Community First</h4>
+                                <p class="text-gray-300 text-sm">Always putting our community's needs and interests at the forefront of everything we do.</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-music text-white text-2xl"></i>
+                                </div>
+                                <h4 class="text-lg font-semibold mb-2">Quality Entertainment</h4>
+                                <p class="text-gray-300 text-sm">Providing diverse, engaging content that entertains and enriches our listeners' lives.</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-microphone text-white text-2xl"></i>
+                                </div>
+                                <h4 class="text-lg font-semibold mb-2">Professional Broadcasting</h4>
+                                <p class="text-gray-300 text-sm">Maintaining high standards of professionalism in all our programming and operations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current Show Section -->
+        <section id="live" class="py-16 bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">What's On Now</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-700 rounded-lg p-6">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <img src="images/image4.jpeg" alt="Current DJ" class="w-20 h-20 rounded-full">
+                            <div>
+                                <h3 class="text-xl font-semibold">Big Breakfast Bite</h3>
+                                <p class="text-gray-400">6:00 AM - 10:00 AM</p>
+                                <p class="text-purple-400">DJ Zhambe</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300">Starting your day with energy and great vibes. The voice that wakes up People every morning!</p>
+                    </div>
+
+                    <div class="bg-gray-700 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold mb-4">Request a Song</h3>
+                        <form id="requestForm" class="space-y-4">
+                            <input type="text" id="songName" placeholder="Song name" class="w-full px-4 py-2 bg-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <input type="text" id="artistName" placeholder="Artist name" class="w-full px-4 py-2 bg-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <input type="text" id="requesterName" placeholder="Your name" class="w-full px-4 py-2 bg-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 py-2 rounded-lg transition">
+                                Send Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section id="programs" class="py-16 bg-gray-900">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Our Programs</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Big Breakfast Bite -->
+                    <div class="bg-gray-800 rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-coffee text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">Big Breakfast Bite</h3>
+                                <p class="text-purple-400 text-sm">06:00 - 10:00 | Mon-Fri</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Start your day with energy and great vibes. Morning news, traffic updates, and the best music to kickstart your day.</p>
+                        <div class="flex items-center justify-between">
+                            <p class="text-purple-300 font-semibold">DJ Zhambe</p>
+                            <button class="text-purple-400 hover:text-purple-300">
+                                <i class="fas fa-heart"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chinyembere chemunaZambezi -->
+                    <div class="bg-gray-800 rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-sun text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">Chinyembere chemunaZambezi</h3>
+                                <p class="text-purple-400 text-sm">10:00 - 14:00 | Mon-Fri</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Midday entertainment with engaging content, interviews, and great music selections to keep you company.</p>
+                        <div class="flex items-center justify-between">
+                            <p class="text-purple-300 font-semibold">DrudarK</p>
+                            <button class="text-purple-400 hover:text-purple-300">
+                                <i class="fas fa-heart"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dandaro/Kulyokezya -->
+                    <div class="bg-gray-800 rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-cloud-sun text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">Dandaro/Kulyokezya</h3>
+                                <p class="text-purple-400 text-sm">14:00 - 18:00 | Mon-Fri</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Your afternoon companion with relaxing vibes, community news, and interactive segments.</p>
+                        <div class="flex items-center justify-between">
+                            <p class="text-purple-300 font-semibold">Mama Regie</p>
+                            <button class="text-purple-400 hover:text-purple-300">
+                                <i class="fas fa-heart"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Madirirano emunaZambezi -->
+                    <div class="bg-gray-800 rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-moon text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">Madirirano emunaZambezi</h3>
+                                <p class="text-purple-400 text-sm">18:00 - 21:00 | Mon-Fri</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Evening discussions, community issues, and interactive talk shows with listener participation.</p>
+                        <div class="flex items-center justify-between">
+                            <p class="text-purple-300 font-semibold">Doctor Baina</p>
+                            <button class="text-purple-400 hover:text-purple-300">
+                                <i class="fas fa-heart"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Night Cruise -->
+                    <div class="bg-gray-800 rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-car text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">Night Cruise/Bhazi rewusiku</h3>
+                                <p class="text-purple-400 text-sm">21:00 - 00:00 | Mon-Fri</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Late-night entertainment with the best music, dedications, and requests to end your day.</p>
+                        <div class="flex items-center justify-between">
+                            <p class="text-purple-300 font-semibold">Brookylyn Marosa</p>
+                            <button class="text-purple-400 hover:text-purple-300">
+                                <i class="fas fa-heart"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cup Crush -->
+                    <div class="bg-gray-800 rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-mug-hot text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">Cup Crush</h3>
+                                <p class="text-purple-400 text-sm">06:00 - 10:00 | Weekends</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Weekend breakfast with uplifting content and perfect music to start your weekend right.</p>
+                        <div class="flex items-center justify-between">
+                            <p class="text-purple-300 font-semibold">Yahwee Pombonoka</p>
+                            <button class="text-purple-400 hover:text-purple-300">
+                                <i class="fas fa-heart"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Padare -->
+                    <div class="bg-gray-800 rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-users text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">Padare</h3>
+                                <p class="text-purple-400 text-sm">10:00 - 14:00 | Weekends</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Interactive weekend discussions with DrudarK and Tammie covering various topics.</p>
+                        <div class="flex items-center justify-between">
+                            <p class="text-purple-300 font-semibold">Drudar K & Tammie</p>
+                            <button class="text-purple-400 hover:text-purple-300">
+                                <i class="fas fa-heart"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pachedu -->
+                    <div class="bg-gray-800 rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-hands-helping text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">Pachedu</h3>
+                                <p class="text-purple-400 text-sm">14:00 - 18:00 | Weekends</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Weekend afternoon entertainment with engaging discussions and great music selections.</p>
+                        <div class="flex items-center justify-between">
+                            <p class="text-purple-300 font-semibold">Precious D</p>
+                            <button class="text-purple-400 hover:text-purple-300">
+                                <i class="fas fa-heart"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Refreshing Sunday -->
+                    <div class="bg-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold">Refreshing Sunday</h3>
+                                <p class="text-gray-400">8:00 PM - 11:00 PM</p>
+                                <p class="text-purple-400">Highly Favored</p>
+                            </div>
+                            <button class="text-purple-400 hover:text-purple-300">
+                                <i class="far fa-heart"></i> Follow
+                            </button>
+                        </div>
+                        <p class="text-gray-300">Inspirational and spiritual content to uplift and encourage listeners every Sunday evening.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-purple-600 text-white text-xs px-2 py-1 rounded">Spiritual</span>
+                            <span class="bg-blue-600 text-white text-xs px-2 py-1 rounded">Inspirational</span>
+                            <span class="bg-green-600 text-white text-xs px-2 py-1 rounded">Weekend</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="schedule" class="py-16 bg-gray-900">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Weekly Schedule</h2>
+                <div class="grid md:grid-cols-7 gap-4">
+                    <div class="bg-gray-800 rounded-lg p-4">
+                        <h3 class="font-bold text-purple-400 mb-4">Monday</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Big Breakfast Bite</p>
+                                <p class="text-gray-400">06:00 - 10:00</p>
+                                <p class="text-purple-300">Zhambe</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Chinyembere chemunaZambezi</p>
+                                <p class="text-gray-400">10:00 - 14:00</p>
+                                <p class="text-purple-300">DrudarK</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Dandaro/Kulyokezya</p>
+                                <p class="text-gray-400">14:00 - 18:00</p>
+                                <p class="text-purple-300">Mama Regie</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Madirirano emunaZambezi</p>
+                                <p class="text-gray-400">18:00 - 21:00</p>
+                                <p class="text-purple-300">Doctor Baina</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Night Cruise/Bhazi rewusiku</p>
+                                <p class="text-gray-400">21:00 - 00:00</p>
+                                <p class="text-purple-300">Brookylyn Marosa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-4">
+                        <h3 class="font-bold text-purple-400 mb-4">Tuesday</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Big Breakfast Bite</p>
+                                <p class="text-gray-400">06:00 - 10:00</p>
+                                <p class="text-purple-300">Zhambe</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Chinyembere chemunaZambezi</p>
+                                <p class="text-gray-400">10:00 - 14:00</p>
+                                <p class="text-purple-300">DrudarK</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Dandaro/Kulyokezya</p>
+                                <p class="text-gray-400">14:00 - 18:00</p>
+                                <p class="text-purple-300">Mama Regie</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Madirirano emunaZambezi</p>
+                                <p class="text-gray-400">18:00 - 21:00</p>
+                                <p class="text-purple-300">Doctor Baina</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Night Cruise/Bhazi rewusiku</p>
+                                <p class="text-gray-400">21:00 - 00:00</p>
+                                <p class="text-purple-300">Brookylyn Marosa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-4">
+                        <h3 class="font-bold text-purple-400 mb-4">Wednesday</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Big Breakfast Bite</p>
+                                <p class="text-gray-400">06:00 - 10:00</p>
+                                <p class="text-purple-300">Zhambe</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Chinyembere chemunaZambezi</p>
+                                <p class="text-gray-400">10:00 - 14:00</p>
+                                <p class="text-purple-300">DrudarK</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Dandaro/Kulyokezya</p>
+                                <p class="text-gray-400">14:00 - 18:00</p>
+                                <p class="text-purple-300">Mama Regie</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Madirirano emunaZambezi</p>
+                                <p class="text-gray-400">18:00 - 21:00</p>
+                                <p class="text-purple-300">Doctor Baina</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Night Cruise/Bhazi rewusiku</p>
+                                <p class="text-gray-400">21:00 - 00:00</p>
+                                <p class="text-purple-300">Brookylyn Marosa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-4">
+                        <h3 class="font-bold text-purple-400 mb-4">Thursday</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Big Breakfast Bite</p>
+                                <p class="text-gray-400">06:00 - 10:00</p>
+                                <p class="text-purple-300">Zhambe</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Chinyembere chemunaZambezi</p>
+                                <p class="text-gray-400">10:00 - 14:00</p>
+                                <p class="text-purple-300">DrudarK</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Dandaro/Kulyokezya</p>
+                                <p class="text-gray-400">14:00 - 18:00</p>
+                                <p class="text-purple-300">Mama Regie</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Madirirano emunaZambezi</p>
+                                <p class="text-gray-400">18:00 - 21:00</p>
+                                <p class="text-purple-300">Doctor Baina</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Night Cruise/Bhazi rewusiku</p>
+                                <p class="text-gray-400">21:00 - 00:00</p>
+                                <p class="text-purple-300">Brookylyn Marosa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-4">
+                        <h3 class="font-bold text-purple-400 mb-4">Friday</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Big Breakfast Bite</p>
+                                <p class="text-gray-400">06:00 - 10:00</p>
+                                <p class="text-purple-300">Zhambe</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Chinyembere chemunaZambezi</p>
+                                <p class="text-gray-400">10:00 - 14:00</p>
+                                <p class="text-purple-300">DrudarK</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Dandaro/Kulyokezya</p>
+                                <p class="text-gray-400">14:00 - 18:00</p>
+                                <p class="text-purple-300">Mama Regie</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Madirirano emunaZambezi</p>
+                                <p class="text-gray-400">18:00 - 21:00</p>
+                                <p class="text-purple-300">Doctor Baina</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Night Cruise/Bhazi rewusiku</p>
+                                <p class="text-gray-400">21:00 - 00:00</p>
+                                <p class="text-purple-300">Brookylyn Marosa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-4">
+                        <h3 class="font-bold text-purple-400 mb-4">Saturday</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Cup Crush</p>
+                                <p class="text-gray-400">06:00 - 10:00</p>
+                                <p class="text-purple-300">Yahwee Pombonoka</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Padare</p>
+                                <p class="text-gray-400">10:00 - 14:00</p>
+                                <p class="text-purple-300">DrudarK & Tammie</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Pachedu</p>
+                                <p class="text-gray-400">14:00 - 18:00</p>
+                                <p class="text-purple-300">Precious D</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Evening Show</p>
+                                <p class="text-gray-400">18:00 - 21:00</p>
+                                <p class="text-purple-300">Various DJs</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Night Cruise</p>
+                                <p class="text-gray-400">21:00 - 00:00</p>
+                                <p class="text-purple-300">Brookylyn Marosa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-4">
+                        <h3 class="font-bold text-purple-400 mb-4">Sunday</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Cup Crush</p>
+                                <p class="text-gray-400">06:00 - 10:00</p>
+                                <p class="text-purple-300">Yahwee Pombonoka</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Padare</p>
+                                <p class="text-gray-400">10:00 - 14:00</p>
+                                <p class="text-purple-300">DrudarK & Tammie</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Pachedu</p>
+                                <p class="text-gray-400">14:00 - 18:00</p>
+                                <p class="text-purple-300">Precious D</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Refreshing Sunday</p>
+                                <p class="text-gray-400">18:00 - 21:00</p>
+                                <p class="text-purple-300">Highly Favored</p>
+                            </div>
+                            <div class="bg-gray-700 p-2 rounded">
+                                <p class="font-semibold">Sunday Wind Down</p>
+                                <p class="text-gray-400">21:00 - 00:00</p>
+                                <p class="text-purple-300">Various DJs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DJs Section -->
+        <section id="djs" class="py-16 bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Our DJs</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-700 rounded-lg p-6 text-center">
+                        <img src="images/image4.jpeg" alt="DJ Zhambe" class="w-32 h-32 rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-semibold mb-2">Zhambe</h3>
+                        <p class="text-purple-400 mb-4">Big Breakfast Bite</p>
+                        <p class="text-gray-300 text-sm">Starting your day with energy and great vibes. The voice that wakes up People every morning!</p>
+                        <div class="flex justify-center space-x-4 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-700 rounded-lg p-6 text-center">
+                        <img src="images/image1.jpeg" alt="DrudarK" class="w-32 h-32 rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-semibold mb-2">Drudar K</h3>
+                        <p class="text-purple-400 mb-4">Chinyembere chemunaZambezi & Padare</p>
+                        <p class="text-gray-300 text-sm">Bringing you the best midday entertainment with engaging content and great music selections.</p>
+                        <div class="flex justify-center space-x-4 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-700 rounded-lg p-6 text-center">
+                        <img src="images/image6.jpeg" alt="Mama Regie" class="w-32 h-32 rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-semibold mb-2">Mama Regie</h3>
+                        <p class="text-purple-400 mb-4">Dandaro/Kulyokezya</p>
+                        <p class="text-gray-300 text-sm">Your afternoon companion with relaxing vibes and community-focused programming.</p>
+                        <div class="flex justify-center space-x-4 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-700 rounded-lg p-6 text-center">
+                        <img src="images/image2.jpeg" alt="Brookylyn Marosa" class="w-32 h-32 rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-semibold mb-2">Brookylyn Marosa</h3>
+                        <p class="text-purple-400 mb-4">Night Cruise/Bhazi rewusiku</p>
+                        <p class="text-gray-300 text-sm">Taking you through the night with the best music and entertainment for late-night listeners.</p>
+                        <div class="flex justify-center space-x-4 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-700 rounded-lg p-6 text-center">
+                        <img src="images/image5.jpeg" alt="Highly Favoured" class="w-32 h-32 rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-semibold mb-2">Highly Favoured</h3>
+                        <p class="text-purple-400 mb-4">Refreshing Sunday</p>
+                        <p class="text-gray-300 text-sm">Bringing inspirational and spiritual content to uplift and encourage listeners every Sunday evening.</p>
+                        <div class="flex justify-center space-x-4 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-700 rounded-lg p-6 text-center">
+                        <img src="images/image3.jpeg" alt="Dr Baina" class="w-32 h-32 rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-semibold mb-2">Dr Baina</h3>
+                        <p class="text-purple-400 mb-4">Madirirano emunaZambezi</p>
+                        <p class="text-gray-300 text-sm">Evening discussions, community issues, and interactive talk shows with listener participation.</p>
+                        <div class="flex justify-center space-x-4 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-700 rounded-lg p-6 text-center">
+                        <img src="images/image7.jpeg" alt="Precious D" class="w-32 h-32 rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-semibold mb-2">Precious D</h3>
+                        <p class="text-purple-400 mb-4">Pachedu (Weekends)</p>
+                        <p class="text-gray-300 text-sm">Weekend afternoon entertainment with engaging discussions and great music selections.</p>
+                        <div class="flex justify-center space-x-4 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section class="py-16 bg-gray-900">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Latest News & Updates</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <article class="bg-gray-800 rounded-lg overflow-hidden">
+                        <img src="https://picsum.photos/seed/news1/400/200" alt="News 1" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Kariba Dam Water Levels Update</h3>
+                            <p class="text-gray-400 text-sm mb-4">2 hours ago</p>
+                            <p class="text-gray-300">Latest reports show stable water levels at Kariba Dam, ensuring continued power generation for the region...</p>
+                        </div>
+                    </article>
+
+                    <article class="bg-gray-800 rounded-lg overflow-hidden">
+                        <img src="https://picsum.photos/seed/news2/400/200" alt="News 2" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Local Music Festival Announced</h3>
+                            <p class="text-gray-400 text-sm mb-4">5 hours ago</p>
+                            <p class="text-gray-300">Kariba's annual music festival is set to take place next month, featuring local and international artists...</p>
+                        </div>
+                    </article>
+
+                    <article class="bg-gray-800 rounded-lg overflow-hidden">
+                        <img src="https://picsum.photos/seed/news3/400/200" alt="News 3" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Community Health Initiative Launch</h3>
+                            <p class="text-gray-400 text-sm mb-4">1 day ago</p>
+                            <p class="text-gray-300">New healthcare program launched to provide free medical checkups for Kariba residents...</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Management Team Section -->
+        <section id="management" class="py-16 bg-gray-900">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Management Team</h2>
+                
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+                    <div class="bg-gray-800 rounded-lg p-8 text-center">
+                        <img src="images/image9.jpeg" alt="John T Chirinda" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                        <h3 class="text-2xl font-semibold mb-3">John T Chirinda</h3>
+                        <p class="text-purple-400 text-lg mb-4">Station Manager</p>
+                        <p class="text-gray-300 mb-6">Leading Kasambabezi FM with vision and dedication to serve the community through quality broadcasting and community engagement.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-envelope"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-8 text-center">
+                        <img src="images/image8.jpeg" alt="Vivian Mugande" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                        <h3 class="text-2xl font-semibold mb-3">Vivian Mugande</h3>
+                        <p class="text-purple-400 text-lg mb-4">Station Coordinator</p>
+                        <p class="text-gray-300 mb-6">Coordinating daily operations and ensuring smooth programming delivery to keep our listeners informed and entertained throughout the day.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-envelope"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-8 text-center">
+                        <img src="images/image10.jpeg" alt="Fadzai Helen Manyepa" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                        <h3 class="text-2xl font-semibold mb-3">Hellen Fadzai Manyepa</h3>
+                        <p class="text-purple-400 text-lg mb-4">Administrator</p>
+                        <p class="text-gray-300 mb-6">Managing administrative operations and ensuring efficient workflow systems to support the station's daily activities and long-term growth.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-envelope"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-8 text-center">
+                        <img src="images/image11.jpeg" alt="Anwell Bepe" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                        <h3 class="text-2xl font-semibold mb-3">Anwell Bepe</h3>
+                        <p class="text-purple-400 text-lg mb-4">Projects Director</p>
+                        <p class="text-gray-300 mb-6">Leading special projects and initiatives that expand our community impact and bring innovative programming to the listeners.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-envelope"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-8 text-center">
+                        <img src="images/image4.jpeg" alt="Tinashe Chihota" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                        <h3 class="text-2xl font-semibold mb-3">Tinashe Chihota</h3>
+                        <p class="text-purple-400 text-lg mb-4">Production Officer</p>
+                        <p class="text-gray-300 mb-6">Managing technical production and ensuring high-quality audio standards for all broadcasts and recorded content.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-envelope"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-8 text-center">
+                        <img src="images/image6.jpeg" alt="Regina Bongwe" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                        <h3 class="text-2xl font-semibold mb-3">Regina Bongwe</h3>
+                        <p class="text-purple-400 text-lg mb-4">News and Current Affairs</p>
+                        <p class="text-gray-300 mb-6">Delivering accurate news coverage and current affairs programming that keeps our community informed about local and national issues.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-envelope"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-8 text-center">
+                        <img src="images/image2.jpeg" alt="Lovemore Marosa" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                        <h3 class="text-2xl font-semibold mb-3">Lovemore Marosa</h3>
+                        <p class="text-purple-400 text-lg mb-4">Engineering Officer</p>
+                        <p class="text-gray-300 mb-6">Maintaining and optimizing all technical equipment and broadcasting systems to ensure seamless transmission and high-quality audio delivery.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-envelope"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-purple-400 text-xl"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <p class="text-gray-400 mb-4">Meet the leadership team driving Kasambabezi FM's success</p>
+                    <a href="#contact" class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-lg transition">
+                        Contact Management
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- News/Blog Section -->
+        <section id="news" class="py-16 bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Latest News & Updates</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <article class="bg-gray-700 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300">
+                        <img src="https://picsum.photos/seed/kariba-news1/400/200" alt="Kariba Dam News" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-purple-600 text-white text-xs px-2 py-1 rounded">Local News</span>
+                                <span class="text-gray-400 text-sm">2 hours ago</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Kariba Dam Water Levels Show Improvement</h3>
+                            <p class="text-gray-300 mb-4">Recent rainfall has led to significant improvement in Kariba Dam water levels, bringing hope for increased power generation...</p>
+                            <a href="#" class="text-purple-400 hover:text-purple-300 font-semibold">Read More →</a>
+                        </div>
+                    </article>
+
+                    <article class="bg-gray-700 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300">
+                        <img src="https://picsum.photos/seed/community-event/400/200" alt="Community Event" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-green-600 text-white text-xs px-2 py-1 rounded">Community</span>
+                                <span class="text-gray-400 text-sm">5 hours ago</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Kasambabezi FM Hosts Community Health Fair</h3>
+                            <p class="text-gray-300 mb-4">Join us this weekend for our free community health fair at Mahombekombe grounds with medical checkups...</p>
+                            <a href="#" class="text-purple-400 hover:text-purple-300 font-semibold">Read More →</a>
+                        </div>
+                    </article>
+
+                    <article class="bg-gray-700 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300">
+                        <img src="https://picsum.photos/seed/music-festival/400/200" alt="Music Festival" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-blue-600 text-white text-xs px-2 py-1 rounded">Entertainment</span>
+                                <span class="text-gray-400 text-sm">1 day ago</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Kariba Music Festival Lineup Announced</h3>
+                            <p class="text-gray-300 mb-4">Get ready for the biggest music event of the year! Local and international artists set to perform...</p>
+                            <a href="#" class="text-purple-400 hover:text-purple-300 font-semibold">Read More →</a>
+                        </div>
+                    </article>
+
+                    <article class="bg-gray-700 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300">
+                        <img src="https://picsum.photos/seed/education/400/200" alt="Education News" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-yellow-600 text-white text-xs px-2 py-1 rounded">Education</span>
+                                <span class="text-gray-400 text-sm">2 days ago</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Local Schools Receive Educational Support</h3>
+                            <p class="text-gray-300 mb-4">Kasambabezi FM's education initiative provides learning materials to five local schools...</p>
+                            <a href="#" class="text-purple-400 hover:text-purple-300 font-semibold">Read More →</a>
+                        </div>
+                    </article>
+
+                    <article class="bg-gray-700 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300">
+                        <img src="https://picsum.photos/seed/sports/400/200" alt="Sports News" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-red-600 text-white text-xs px-2 py-1 rounded">Sports</span>
+                                <span class="text-gray-400 text-sm">3 days ago</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Kariba United Wins Championship</h3>
+                            <p class="text-gray-300 mb-4">Local football team brings home the trophy after thrilling finals match watched by thousands...</p>
+                            <a href="#" class="text-purple-400 hover:text-purple-300 font-semibold">Read More →</a>
+                        </div>
+                    </article>
+
+                    <article class="bg-gray-700 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300">
+                        <img src="https://picsum.photos/seed/business/400/200" alt="Business News" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-indigo-600 text-white text-xs px-2 py-1 rounded">Business</span>
+                                <span class="text-gray-400 text-sm">4 days ago</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">New Business Opportunities in Kariba</h3>
+                            <p class="text-gray-300 mb-4">Tourism sector growth creates new employment opportunities for local residents...</p>
+                            <a href="#" class="text-purple-400 hover:text-purple-300 font-semibold">Read More →</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="text-center mt-12">
+                    <button class="bg-purple-600 hover:bg-purple-700 px-8 py-3 rounded-lg transition">
+                        Load More Articles
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Podcasts/Recorded Shows Section -->
+        <section id="podcasts" class="py-16 bg-gray-900">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Podcasts & Recorded Shows</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-800 rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-podcast text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold">Big Breakfast Bite</h3>
+                                <p class="text-gray-400 text-sm">Today's Episode</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Zhambe discusses local news and plays the best morning tunes to start your day right.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400 text-sm">45 minutes</span>
+                            <button class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded transition">
+                                <i class="fas fa-play mr-2"></i> Play
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-podcast text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold">Chinyembere chemunaZambezi</h3>
+                                <p class="text-gray-400 text-sm">Yesterday's Episode</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">DrudarK interviews local artist and discusses community development topics.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400 text-sm">60 minutes</span>
+                            <button class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded transition">
+                                <i class="fas fa-play mr-2"></i> Play
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-podcast text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold">Weekend Special</h3>
+                                <p class="text-gray-400 text-sm">Last Weekend</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Special edition featuring local musicians and cultural performances.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400 text-sm">90 minutes</span>
+                            <button class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded transition">
+                                <i class="fas fa-play mr-2"></i> Play
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <button class="bg-purple-600 hover:bg-purple-700 px-8 py-3 rounded-lg transition">
+                        View All Podcasts
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="py-16 bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Upcoming Events</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-700 rounded-lg overflow-hidden">
+                        <img src="https://picsum.photos/seed/health-fair/600/300" alt="Health Fair" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm">Community</span>
+                                <span class="text-gray-400">Dec 15, 2024</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Community Health Fair</h3>
+                            <p class="text-gray-300 mb-4">Free health checkups, medical consultations, and health education at Mahombekombe grounds.</p>
+                            <div class="flex items-center space-x-4 text-gray-400 text-sm">
+                                <span><i class="fas fa-clock mr-1"></i> 9:00 AM - 4:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt mr-1"></i> Mahombekombe</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-700 rounded-lg overflow-hidden">
+                        <img src="https://picsum.photos/seed/music-festival2/600/300" alt="Music Festival" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm">Entertainment</span>
+                                <span class="text-gray-400">Dec 22, 2024</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Kariba Music Festival</h3>
+                            <p class="text-gray-300 mb-4">Annual music festival featuring local and international artists, food stalls, and family fun.</p>
+                            <div class="flex items-center space-x-4 text-gray-400 text-sm">
+                                <span><i class="fas fa-clock mr-1"></i> 2:00 PM - 11:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt mr-1"></i> Kariba Stadium</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advertise Section -->
+        <section id="advertise" class="py-16 bg-gray-900">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Advertise With Us</h2>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-gray-800 rounded-lg p-8 mb-8">
+                        <h3 class="text-2xl font-semibold mb-6 text-center text-purple-400">Reach Your Target Audience</h3>
+                        <p class="text-gray-300 text-center mb-8">
+                            Connect with thousands of loyal listeners across Kariba and surrounding areas through our radio station and digital platforms.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-3 gap-8 mb-8">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-users text-white text-3xl"></i>
+                                </div>
+                                <h4 class="text-lg font-semibold mb-2">Wide Reach</h4>
+                                <p class="text-gray-300 text-sm">Connect with thousands of daily listeners across Kariba region</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-bullhorn text-white text-3xl"></i>
+                                </div>
+                                <h4 class="text-lg font-semibold mb-2">Effective Marketing</h4>
+                                <p class="text-gray-300 text-sm">Professional advertising solutions that deliver results</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-chart-line text-white text-3xl"></i>
+                                </div>
+                                <h4 class="text-lg font-semibold mb-2">Measurable Results</h4>
+                                <p class="text-gray-300 text-sm">Track your advertising performance and ROI</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-gray-800 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold mb-4 text-purple-400">Advertising Packages</h3>
+                            <div class="space-y-4">
+                                <div class="border-l-4 border-purple-600 pl-4">
+                                    <h4 class="font-semibold">Basic Package</h4>
+                                    <p class="text-gray-400">10 spots per day | 30 seconds each</p>
+                                    <p class="text-purple-400 font-bold">$200/month</p>
+                                </div>
+                                <div class="border-l-4 border-purple-600 pl-4">
+                                    <h4 class="font-semibold">Premium Package</h4>
+                                    <p class="text-gray-400">20 spots per day | 60 seconds each</p>
+                                    <p class="text-purple-400 font-bold">$350/month</p>
+                                </div>
+                                <div class="border-l-4 border-purple-600 pl-4">
+                                    <h4 class="font-semibold">Platinum Package</h4>
+                                    <p class="text-gray-400">30 spots per day | Sponsored shows</p>
+                                    <p class="text-purple-400 font-bold">$500/month</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-800 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold mb-4 text-purple-400">Get Started</h3>
+                            <form id="advertiseForm" class="space-y-4">
+                                <input type="text" placeholder="Business Name" class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <input type="email" placeholder="Email Address" class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <select class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                    <option>Select Package</option>
+                                    <option>Basic Package</option>
+                                    <option>Premium Package</option>
+                                    <option>Platinum Package</option>
+                                    <option>Custom Package</option>
+                                </select>
+                                <textarea placeholder="Tell us about your business..." rows="4" class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+                                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 py-3 rounded-lg transition">
+                                    Request Advertising Information
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-16 bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Gallery</h2>
+                
+                <div class="mb-8">
+                    <div class="flex justify-center space-x-4 mb-8">
+                        <button class="bg-purple-600 px-4 py-2 rounded-lg">Studio</button>
+                        <button class="bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded-lg transition">Events</button>
+                        <button class="bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded-lg transition">Presenters</button>
+                        <button class="bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded-lg transition">Community</button>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div class="relative group overflow-hidden rounded-lg">
+                            <img src="https://picsum.photos/seed/studio1/300/300" alt="Studio" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-search-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            </div>
+                        </div>
+                        <div class="relative group overflow-hidden rounded-lg">
+                            <img src="https://picsum.photos/seed/studio2/300/300" alt="Studio" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-search-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            </div>
+                        </div>
+                        <div class="relative group overflow-hidden rounded-lg">
+                            <img src="https://picsum.photos/seed/studio3/300/300" alt="Studio" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-search-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            </div>
+                        </div>
+                        <div class="relative group overflow-hidden rounded-lg">
+                            <img src="https://picsum.photos/seed/studio4/300/300" alt="Studio" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-search-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            </div>
+                        </div>
+                        <div class="relative group overflow-hidden rounded-lg">
+                            <img src="https://picsum.photos/seed/studio5/300/300" alt="Studio" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-search-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            </div>
+                        </div>
+                        <div class="relative group overflow-hidden rounded-lg">
+                            <img src="https://picsum.photos/seed/studio6/300/300" alt="Studio" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-search-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            </div>
+                        </div>
+                        <div class="relative group overflow-hidden rounded-lg">
+                            <img src="https://picsum.photos/seed/studio7/300/300" alt="Studio" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-search-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            </div>
+                        </div>
+                        <div class="relative group overflow-hidden rounded-lg">
+                            <img src="https://picsum.photos/seed/studio8/300/300" alt="Studio" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-search-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Get In Touch</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-map-marker-alt text-purple-400 text-xl"></i>
+                                <div>
+                                    <p class="font-semibold">Studio Location</p>
+                                    <p class="text-gray-400">Stand No. 483 Section Mahombekombe, P.O. Box 110, Kariba, Zimbabwe</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-phone text-purple-400 text-xl"></i>
+                                <div>
+                                    <p class="font-semibold">Phone</p>
+                                    <p class="text-gray-400">078 570 5074</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-envelope text-purple-400 text-xl"></i>
+                                <div>
+                                    <p class="font-semibold">Email</p>
+                                    <p class="text-gray-400">kasambabezifm@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-broadcast-tower text-purple-400 text-xl"></i>
+                                <div>
+                                    <p class="font-semibold">Frequency</p>
+                                    <p class="text-gray-400">FM 99.3 MHz</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <h4 class="font-semibold mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg transition">
+                                    <i class="fab fa-facebook"></i> Facebook
+                                </a>
+                                <a href="#" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg transition">
+                                    <i class="fab fa-twitter"></i> Twitter
+                                </a>
+                                <a href="#" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg transition">
+                                    <i class="fab fa-instagram"></i> Instagram
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-6">Send Us a Message</h3>
+                        <form id="contactForm" class="space-y-4">
+                            <input type="text" id="contactName" placeholder="Your Name" class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <input type="email" id="contactEmail" placeholder="Your Email" class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <textarea id="contactMessage" rows="5" placeholder="Your Message" class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+                            <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 py-3 rounded-lg transition">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="font-semibold mb-4">About Kasambabezi FM</h4>
+                    <p class="text-gray-400 text-sm">Kariba's premier radio station, serving the community with quality entertainment, news, and information since 1995.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#live" class="hover:text-purple-400 transition">Listen Live</a></li>
+                        <li><a href="#schedule" class="hover:text-purple-400 transition">Schedule</a></li>
+                        <li><a href="#djs" class="hover:text-purple-400 transition">Our DJs</a></li>
+                        <li><a href="#contact" class="hover:text-purple-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Programs</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Morning Drive Show</li>
+                        <li>Community Focus</li>
+                        <li>Sports Hour</li>
+                        <li>Evening Vibes</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-purple-400 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 Kasambabezi FM. All rights reserved. | Powered by Kariba Community Radio</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
